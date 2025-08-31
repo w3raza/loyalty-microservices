@@ -1,0 +1,25 @@
+application:
+  allow-get-cards: ${cards.allow-get-cards}
+
+spring:
+  application:
+    name: cards
+  profiles:
+    active: production
+  config:
+    import: "configserver:"
+  cloud:
+    config:
+      uri: http://localhost:8888
+      profile: ${spring.profiles.active}
+
+info:
+  app:
+    name: "Cards"
+    version: "0.0.1"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
